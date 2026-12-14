@@ -19,6 +19,8 @@ import {
   Rocket,
   ServerCog,
   ShieldCheck,
+  Sparkles,
+  Terminal,
   Users,
   Workflow,
   Zap,
@@ -39,6 +41,7 @@ const profileItems = [
     value: [
       '· 방문요양센터 홈페이지 운영 / 배포',
       '· 벙비 계산기 개발 / 운영',
+      '· Claude 스킬 도감 제작 / 배포',
       '· ReCheck Chrome Extension 배포',
     ],
   },
@@ -188,6 +191,39 @@ const bungbiPoints: IconCard[] = [
     icon: ShieldCheck,
     title: '로그인 없는 권한 모델',
     body: '술자리에서 가입부터 시킬 수는 없어서, 모임을 만든 기기에만 남는 토큰으로 수정 권한을 가릅니다. 목록이 공개인 만큼 계좌번호 같은 민감 정보는 처음부터 저장하지 않았습니다.',
+  },
+];
+
+const skillAtlasPoints: IconCard[] = [
+  {
+    icon: Brain,
+    title: '개발 단계마다 맞는 스킬',
+    body: '기능 제안서 작성, 계획 수립, UI 설계, 디버깅, 코드 리뷰, 커밋까지 단계별로 어떤 스킬을 언제 부르는지 정리해 두고 실무 개발에 꺼내 씁니다.',
+  },
+  {
+    icon: Workflow,
+    title: '설치된 스킬을 파일에서 자동 수집',
+    body: '스크립트가 설치 폴더의 스킬 파일과 플러그인 목록을 읽어 JSON 하나로 만듭니다. 스킬을 새로 설치하면 명령 한 번으로 도감이 갱신되고, 무엇이 추가되고 빠졌는지 커밋 이력에 남습니다.',
+  },
+  {
+    icon: Terminal,
+    title: '바로 복사해 쓰는 명령',
+    body: '스킬 문서에 흩어져 있던 터미널 명령과 슬래시 명령을 스킬별로 모으고 복사 버튼을 붙였습니다. 영상 받기, 경쟁사 조사, 디자인 검사 같은 작업을 찾아보지 않고 바로 실행합니다.',
+  },
+  {
+    icon: Network,
+    title: '별자리 지도로 한눈에',
+    body: '카테고리를 별자리로, 스킬을 별로 그린 지도를 차트 라이브러리 없이 Canvas로 직접 구현했습니다. 별에 마우스를 올리면 함께 쓰면 좋은 스킬이 점선으로 이어집니다.',
+  },
+  {
+    icon: Zap,
+    title: '에이전트 병렬 작업으로 제작',
+    body: 'Claude Code와 협업해 수집 스크립트, 화면, 배포까지 한 흐름으로 만들었습니다. 스킬 100여 개의 한국어 설명은 하위 에이전트 셋에 나눠 동시에 작성하게 하고 결과를 스크립트로 검증했습니다.',
+  },
+  {
+    icon: ShieldCheck,
+    title: '커밋 규칙을 훅으로 강제',
+    body: 'Conventional Commits 양식에 맞지 않는 커밋은 commit-msg 훅이 거절합니다. GitHub에 푸시하면 Vercel이 자동으로 빌드해 배포합니다.',
   },
 ];
 </script>
@@ -522,6 +558,73 @@ const bungbiPoints: IconCard[] = [
             <div class="grid gap-3 bg-slate-900 p-5 md:grid-cols-2 md:p-6">
               <div
                 v-for="point in bungbiPoints"
+                :key="point.title"
+                class="rounded-lg border border-white/10 bg-white/[0.06] p-4"
+              >
+                <component :is="point.icon" class="h-5 w-5 text-cyan-300" />
+                <h4 class="mt-3 text-sm font-bold text-white">{{ point.title }}</h4>
+                <p class="mt-2 text-sm leading-6 text-white/70">{{ point.body }}</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="mt-5 overflow-hidden rounded-lg border border-cyan-300/25 bg-white text-slate-950 shadow-xl shadow-cyan-950/20">
+          <div class="grid gap-0 lg:grid-cols-[0.9fr_1.1fr]">
+            <div class="bg-gradient-to-br from-cyan-50 via-white to-emerald-50 p-6 md:p-7">
+              <div class="flex items-center gap-3">
+                <span class="flex h-11 w-11 items-center justify-center rounded-lg bg-cyan-700 text-white">
+                  <Sparkles class="h-5 w-5" />
+                </span>
+                <div>
+                  <p class="text-sm font-bold text-cyan-700">AI 활용 프로젝트</p>
+                  <h3 class="text-2xl font-bold text-slate-950">Claude 스킬 도감</h3>
+                </div>
+              </div>
+              <p class="mt-5 text-sm leading-7 text-slate-700">
+                AI를 실무 개발에 제대로 쓰려고 만든 도감입니다. GitHub에서 스타를 많이 받은 공개
+                스킬과 플러그인을 골라 Claude Code에 설치하고, 직접 만든 스킬까지 더해 한곳에
+                정리했습니다. 스킬마다 언제 쓰는지, 어떻게 부르는지, 쓰면 무엇이 달라지는지를
+                적어 두어 필요한 순간에 맞는 도구를 바로 꺼냅니다. 이렇게 갖춘 도구로 기획부터
+                리뷰까지 개발 속도와 결과물의 완성도를 함께 끌어올리고 있습니다.
+              </p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-cyan-800 ring-1 ring-cyan-100">React</span>
+                <span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-cyan-800 ring-1 ring-cyan-100">TypeScript</span>
+                <span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-cyan-800 ring-1 ring-cyan-100">Vite</span>
+                <span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-cyan-800 ring-1 ring-cyan-100">Canvas</span>
+                <span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-cyan-800 ring-1 ring-cyan-100">Claude Code</span>
+                <span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-cyan-800 ring-1 ring-cyan-100">Vercel</span>
+              </div>
+              <div class="mt-5 grid grid-cols-3 gap-2">
+                <div class="rounded-lg border border-cyan-100 bg-white/70 p-3">
+                  <p class="text-xs font-semibold text-slate-500">정리한 스킬</p>
+                  <p class="mt-1 text-sm font-bold text-slate-900">115개</p>
+                </div>
+                <div class="rounded-lg border border-cyan-100 bg-white/70 p-3">
+                  <p class="text-xs font-semibold text-slate-500">카테고리</p>
+                  <p class="mt-1 text-sm font-bold text-slate-900">12개</p>
+                </div>
+                <div class="rounded-lg border border-cyan-100 bg-white/70 p-3">
+                  <p class="text-xs font-semibold text-slate-500">복사해 쓰는 명령</p>
+                  <p class="mt-1 text-sm font-bold text-slate-900">53개</p>
+                </div>
+              </div>
+
+              <a
+                href="https://claude-skill-atlas.vercel.app/"
+                target="_blank"
+                rel="noreferrer"
+                class="mt-6 inline-flex h-10 items-center gap-2 rounded-lg bg-slate-950 px-4 text-sm font-semibold text-white transition hover:bg-slate-800"
+              >
+                Claude 스킬 도감 열어보기
+                <ExternalLink class="h-4 w-4" />
+              </a>
+            </div>
+
+            <div class="grid gap-3 bg-slate-900 p-5 md:grid-cols-2 md:p-6">
+              <div
+                v-for="point in skillAtlasPoints"
                 :key="point.title"
                 class="rounded-lg border border-white/10 bg-white/[0.06] p-4"
               >
