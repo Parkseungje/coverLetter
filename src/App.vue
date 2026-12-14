@@ -599,7 +599,7 @@ const skillAtlasPoints: IconCard[] = [
               <div class="mt-5 grid grid-cols-3 gap-2">
                 <div class="rounded-lg border border-cyan-100 bg-white/70 p-3">
                   <p class="text-xs font-semibold text-slate-500">정리한 스킬·도구</p>
-                  <p class="mt-1 text-sm font-bold text-slate-900">116개</p>
+                  <p class="mt-1 text-sm font-bold text-slate-900">117개</p>
                 </div>
                 <div class="rounded-lg border border-cyan-100 bg-white/70 p-3">
                   <p class="text-xs font-semibold text-slate-500">카테고리</p>
@@ -607,7 +607,7 @@ const skillAtlasPoints: IconCard[] = [
                 </div>
                 <div class="rounded-lg border border-cyan-100 bg-white/70 p-3">
                   <p class="text-xs font-semibold text-slate-500">복사해 쓰는 명령</p>
-                  <p class="mt-1 text-sm font-bold text-slate-900">56개</p>
+                  <p class="mt-1 text-sm font-bold text-slate-900">57개</p>
                 </div>
               </div>
 
