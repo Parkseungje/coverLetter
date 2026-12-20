@@ -1,7 +1,10 @@
 <script setup lang="ts">
-import { ArrowUpRight, Plus } from 'lucide-vue-next';
+import { nextTick, ref } from 'vue';
+import { ArrowUpRight, Plus, X } from 'lucide-vue-next';
 
 type Point = { title?: string; body: string };
+
+type Shot = { src: string; alt: string; caption: string; width: number; height: number };
 
 type Project = {
   name: string;
@@ -11,7 +14,7 @@ type Project = {
   stats?: { label: string; value: string }[];
   links: { label: string; href: string }[];
   note?: string;
-  shots?: { src: string; alt: string; caption: string; width: number; height: number }[];
+  shots?: Shot[];
   pointsLabel: string;
   points: Point[];
 };
@@ -390,6 +393,20 @@ const projects: Project[] = [
     ],
   },
 ];
+
+// 캡처 확대 보기: 누르면 화면 위에 크게 띄우고, 아무 곳이나 누르거나 Esc로 닫는다
+const viewer = ref<HTMLDialogElement | null>(null);
+const zoomed = ref<Shot | null>(null);
+
+async function openShot(shot: Shot) {
+  zoomed.value = shot;
+  await nextTick();
+  viewer.value?.showModal();
+}
+
+function closeShot() {
+  viewer.value?.close();
+}
 </script>
 
 <template>
@@ -543,14 +560,16 @@ const projects: Project[] = [
           >
             <li v-for="shot in project.shots" :key="shot.src">
               <figure>
-                <img
-                  :src="shot.src"
-                  :alt="shot.alt"
-                  :width="shot.width"
-                  :height="shot.height"
-                  loading="lazy"
-                  decoding="async"
-                />
+                <button type="button" class="shot-open" :aria-label="`${shot.caption} 크게 보기`" @click="openShot(shot)">
+                  <img
+                    :src="shot.src"
+                    :alt="shot.alt"
+                    :width="shot.width"
+                    :height="shot.height"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
                 <figcaption>{{ shot.caption }}</figcaption>
               </figure>
             </li>
@@ -606,4 +625,14 @@ const projects: Project[] = [
       </ul>
     </div>
   </footer>
+
+  <dialog ref="viewer" class="viewer" aria-label="캡처 크게 보기" @click="closeShot" @close="zoomed = null">
+    <figure v-if="zoomed">
+      <img :src="zoomed.src" :alt="zoomed.alt" :width="zoomed.width" :height="zoomed.height" />
+      <figcaption>{{ zoomed.caption }}</figcaption>
+    </figure>
+    <button type="button" class="viewer-close" aria-label="닫기" @click.stop="closeShot">
+      <X class="icon" aria-hidden="true" />
+    </button>
+  </dialog>
 </template>

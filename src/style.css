@@ -570,6 +570,86 @@ a {
   color: var(--muted);
 }
 
+.shot-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 0.5rem;
+  cursor: zoom-in;
+}
+
+.shot-open img {
+  transition: transform 0.2s ease;
+}
+
+.shot-open:hover img {
+  transform: translateY(-2px);
+}
+
+/* 확대 보기 */
+.viewer {
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  cursor: zoom-out;
+}
+
+.viewer::backdrop {
+  background: rgb(6 20 28 / 0.86);
+}
+
+.viewer figure {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.viewer img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(94vw, 75rem);
+  max-height: 84vh;
+  border-radius: 0.5rem;
+}
+
+.viewer figcaption {
+  font-size: 0.9375rem;
+  color: #eef7f9;
+  text-align: center;
+}
+
+.viewer-close {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.14);
+  color: #eef7f9;
+  cursor: pointer;
+}
+
+.viewer-close:hover {
+  background: rgb(255 255 255 / 0.24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot-open img {
+    transition: none;
+  }
+}
+
 /* 휴대폰 화면 캡처: 좁은 화면에서는 세로로 길게 쌓지 않고 옆으로 넘겨 본다 */
 .shots-phone {
   grid-auto-flow: column;
