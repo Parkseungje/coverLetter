@@ -10,6 +10,8 @@ type Project = {
   tags: string[];
   stats?: { label: string; value: string }[];
   links: { label: string; href: string }[];
+  note?: string;
+  shots?: { src: string; alt: string; caption: string }[];
   pointsLabel: string;
   points: Point[];
 };
@@ -87,6 +89,59 @@ const stackGroups = [
 ];
 
 const projects: Project[] = [
+  {
+    name: 'AI 컴퍼니 오피스',
+    kind: 'AI 에이전트 운영 프로젝트',
+    description:
+      '기획자, 디자이너, 개발자, QA, 마케터 같은 역할별 AI 에이전트를 직원처럼 두고 실제 업무를 맡기는 개인용 AI 회사입니다. 일을 지시하면 CEO 에이전트가 업무를 나눠 배정하고, 각 에이전트가 기획서, 디자인 시안, 코드 PR, 테스트를 만들어 올리면 제가 검토해 승인하거나 수정을 요청합니다. 오픈소스 에이전트 실행 엔진 Paperclip 위에 현황판, 오피스 화면, 검토 화면을 직접 만들었습니다. 제 PC에서만 돌아가는 비공개 도구라서 실제 화면으로 대신 소개합니다.',
+    tags: ['Next.js', 'React', 'TypeScript', 'TanStack Query', 'SQLite', 'Docker', 'Vitest', 'Playwright', 'Claude Code'],
+    stats: [
+      { label: '역할별 에이전트', value: '17명' },
+      { label: '부서 방', value: '11개' },
+      { label: '자동 테스트', value: '1,739개' },
+    ],
+    links: [],
+    note: '로컬 PC 전용 · 비공개 저장소',
+    shots: [
+      {
+        src: '/projects/ai-office-room.webp',
+        alt: '경영 방 그림. CEO 로봇이 책상에서 노트북으로 일하고 있고, 머리 위 이름표에 막힌 업무 번호가 표시되어 있다.',
+        caption: '일을 맡은 에이전트는 자기 부서 자리에서 일합니다',
+      },
+      {
+        src: '/projects/ai-office-lounge.webp',
+        alt: '라운지 그림. 부서마다 색이 다른 로봇 여러 대가 소파와 커피 머신 앞에 모여 있고, 각자 역할 이름표를 달고 있다.',
+        caption: '맡은 일이 없으면 라운지에서 쉽니다',
+      },
+    ],
+    pointsLabel: '만든 방식 6가지',
+    points: [
+      {
+        title: '역할마다 다른 도구와 지시문',
+        body: '역할 템플릿으로 에이전트를 채용하면 부서, 지시문, 도구 묶음이 함께 정해집니다. 개발자는 브랜치와 PR을, 디자이너는 HTML 시안을, 마케터는 문서 초안을 결과물로 남기도록 역할마다 쓸 수 있는 도구를 나눴습니다.',
+      },
+      {
+        title: '업무마다 따로 만드는 작업 폴더',
+        body: '에이전트가 같은 저장소에서 동시에 일해도 서로 덮어쓰지 않도록 업무마다 git worktree와 브랜치를 따로 만듭니다. 끝난 작업 폴더는 화면에서 골라 정리합니다.',
+      },
+      {
+        title: '결과물을 화면에서 검토',
+        body: '기획서는 이전 버전과 비교하고, HTML 시안은 스크립트를 막은 미리보기와 화면 폭별 스크린샷으로, 코드는 PR diff와 CI 결과로 확인합니다. main 병합은 사람이 누른 버튼으로만, 사람이 본 커밋 그대로 합니다.',
+      },
+      {
+        title: '사용량과 위험을 막는 장치',
+        body: '에이전트마다 하루 실행 한도를 두고, 업무 시간 보호와 PIN 잠금, 승인 대기 흐름을 넣었습니다. 외부 게시처럼 되돌리기 어려운 일은 사람이 승인해야 진행됩니다.',
+      },
+      {
+        title: '위에서 내려다보는 오피스',
+        body: '부서 방, 라운지, 대표실이 있는 사무실을 그리고, 에이전트가 상태에 따라 자리를 옮기게 했습니다. 부서마다 색이 다른 로봇 그림 158장을 이미지 생성으로 만들어 넣었습니다.',
+      },
+      {
+        title: 'Mac과 Windows를 한 저장소로',
+        body: 'Mac에서 만든 뒤 Windows에서도 그대로 돌도록 경로, 실행 파일, 줄바꿈 차이를 정리했습니다. 화면은 Docker로 띄우고, 프로젝트 저장소를 등록하면 그 저장소에서 바로 일을 시킬 수 있습니다.',
+      },
+    ],
+  },
   {
     name: 'Pick2Code',
     kind: '크롬 웹스토어 출시',
@@ -304,7 +359,7 @@ const projects: Project[] = [
             </a>
           </div>
         </div>
-        <img src="/profile.jpg" alt="박승제 프로필 사진" width="720" height="1142" class="hero-photo" />
+        <div class="hero-photo" role="img" aria-label="박승제 프로필 사진"></div>
       </div>
 
       <div class="route">
@@ -398,7 +453,7 @@ const projects: Project[] = [
         <div class="project-head">
           <p class="project-kind">{{ project.kind }}</p>
           <h3>{{ project.name }}</h3>
-          <ul class="project-links">
+          <ul v-if="project.links.length" class="project-links">
             <li v-for="link in project.links" :key="link.href">
               <a :href="link.href" target="_blank" rel="noreferrer">
                 {{ link.label }}
@@ -406,9 +461,18 @@ const projects: Project[] = [
               </a>
             </li>
           </ul>
+          <p v-if="project.note" class="project-note">{{ project.note }}</p>
         </div>
         <div class="project-body">
           <p class="body">{{ project.description }}</p>
+          <ul v-if="project.shots" class="shots">
+            <li v-for="shot in project.shots" :key="shot.src">
+              <figure>
+                <img :src="shot.src" :alt="shot.alt" width="944" height="628" loading="lazy" decoding="async" />
+                <figcaption>{{ shot.caption }}</figcaption>
+              </figure>
+            </li>
+          </ul>
           <dl v-if="project.stats" class="stats">
             <div v-for="stat in project.stats" :key="stat.label">
               <dt>{{ stat.label }}</dt>
