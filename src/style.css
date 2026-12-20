@@ -520,6 +520,41 @@ a {
   text-decoration-color: var(--now);
 }
 
+.project-note {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 0.875rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.shots {
+  display: grid;
+  gap: 1rem;
+}
+
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.shots figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+@media (min-width: 40rem) {
+  .shots {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 .project-body {
   display: grid;
   gap: 1.25rem;
