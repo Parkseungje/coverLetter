@@ -317,9 +317,9 @@ const projects: Project[] = [
       'AI를 실무 개발에 제대로 쓰려고 만든 도감입니다. GitHub에서 스타를 많이 받은 공개 스킬과 플러그인을 골라 Claude Code에 설치하고, 직접 만든 스킬까지 더해 한곳에 정리했습니다. 스킬마다 언제 쓰는지, 어떻게 부르는지, 쓰면 무엇이 달라지는지를 적어 두어 필요한 순간에 맞는 도구를 바로 꺼냅니다. 이렇게 갖춘 도구로 기획부터 리뷰까지 개발 속도와 결과물의 완성도를 함께 끌어올리고 있습니다.',
     tags: ['React', 'TypeScript', 'Vite', 'Canvas', 'Claude Code', 'Vercel'],
     stats: [
-      { label: '정리한 스킬·도구', value: '118개' },
+      { label: '정리한 스킬·도구', value: '178개' },
       { label: '카테고리', value: '12개' },
-      { label: '복사해 쓰는 명령', value: '60개' },
+      { label: '복사해 쓰는 명령', value: '65개' },
     ],
     links: [{ label: 'Claude 스킬 도감 열어보기', href: 'https://claude-skill-atlas.vercel.app/' }],
     shots: [
