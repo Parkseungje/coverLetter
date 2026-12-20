@@ -359,9 +359,7 @@ const projects: Project[] = [
             </a>
           </div>
         </div>
-        <div class="hero-photo">
-          <img src="/profile.jpg" alt="박승제 프로필 사진" width="720" height="1142" />
-        </div>
+        <div class="hero-photo" role="img" aria-label="박승제 프로필 사진"></div>
       </div>
 
       <div class="route">
