@@ -570,9 +570,28 @@ a {
   color: var(--muted);
 }
 
+/* 휴대폰 화면 캡처: 좁은 화면에서는 세로로 길게 쌓지 않고 옆으로 넘겨 본다 */
+.shots-phone {
+  grid-auto-flow: column;
+  grid-auto-columns: 62%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.5rem;
+}
+
+.shots-phone > li {
+  scroll-snap-align: start;
+}
+
 @media (min-width: 40rem) {
   .shots {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(var(--cols, 2), 1fr);
+  }
+
+  .shots-phone {
+    grid-auto-flow: row;
+    overflow-x: visible;
+    padding-bottom: 0;
   }
 }
 

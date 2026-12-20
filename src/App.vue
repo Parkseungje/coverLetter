@@ -11,7 +11,7 @@ type Project = {
   stats?: { label: string; value: string }[];
   links: { label: string; href: string }[];
   note?: string;
-  shots?: { src: string; alt: string; caption: string }[];
+  shots?: { src: string; alt: string; caption: string; width: number; height: number }[];
   pointsLabel: string;
   points: Point[];
 };
@@ -107,11 +107,15 @@ const projects: Project[] = [
         src: '/projects/ai-office-room.webp',
         alt: '경영 방 그림. CEO 로봇이 책상에서 노트북으로 일하고 있고, 머리 위 이름표에 막힌 업무 번호가 표시되어 있다.',
         caption: '일을 맡은 에이전트는 자기 부서 자리에서 일합니다',
+        width: 944,
+        height: 628,
       },
       {
         src: '/projects/ai-office-lounge.webp',
         alt: '라운지 그림. 부서마다 색이 다른 로봇 여러 대가 소파와 커피 머신 앞에 모여 있고, 각자 역할 이름표를 달고 있다.',
         caption: '맡은 일이 없으면 라운지에서 쉽니다',
+        width: 944,
+        height: 628,
       },
     ],
     pointsLabel: '만든 방식 6가지',
@@ -160,6 +164,22 @@ const projects: Project[] = [
       },
       { label: 'GitHub', href: 'https://github.com/Parkseungje/element-picker' },
     ],
+    shots: [
+      {
+        src: '/projects/pick2code-pick.webp',
+        alt: 'Pick2Code 웹스토어 이미지. 예시 주문 관리 화면에서 고객 이름 칸과 환불 버튼에 1, 2번 선택 표시가 붙어 있고, 오른쪽 아래에 2개 선택과 복사 버튼이 보인다.',
+        caption: '운영 화면에서 고칠 곳을 클릭해 고릅니다',
+        width: 1088,
+        height: 680,
+      },
+      {
+        src: '/projects/pick2code-paste.webp',
+        alt: 'Pick2Code 웹스토어 이미지. 고른 두 요소의 글자, 상위 경로, HTML이 번호별로 정리된 글과 그 아래 수정 요청 문장이 보인다.',
+        caption: '고른 요소 정보를 AI 코딩 도구에 붙여넣고 요청합니다',
+        width: 1088,
+        height: 680,
+      },
+    ],
     pointsLabel: '만든 방식 6가지',
     points: [
       {
@@ -195,6 +215,15 @@ const projects: Project[] = [
       '어머니가 실제 운영하는 방문요양센터의 홍보 홈페이지를 Codex와 협업해 개발했습니다. 보호자가 필요한 정보를 빠르게 찾고 전화 상담까지 이어질 수 있도록 메인, 센터 소개, 공지사항, 갤러리, 상세 페이지의 UI/UX를 개선했고 현재 운영 배포 중입니다.',
     tags: ['Vue3', 'Spring Boot', 'MySQL', 'Docker', 'GitHub Actions', 'Gabia'],
     links: [{ label: 'shcare.co.kr 보기', href: 'https://shcare.co.kr/' }],
+    shots: [
+      {
+        src: '/projects/shcare-home.webp',
+        alt: '선한이웃재가센터 홈페이지 첫 화면. 들판 사진 위에 부모님 돌봄이 필요할 때 함께한다는 제목과 전화 상담, 이용 절차 버튼이 있다.',
+        caption: '운영 중인 shcare.co.kr 첫 화면',
+        width: 1088,
+        height: 680,
+      },
+    ],
     pointsLabel: '만든 방식 4가지',
     points: [
       {
@@ -227,6 +256,29 @@ const projects: Project[] = [
       { label: '기록', value: '지난 모임 보관' },
     ],
     links: [{ label: '벙비 계산기 열어보기', href: 'https://bungbi-calculator.vercel.app/' }],
+    shots: [
+      {
+        src: '/projects/bungbi-list.webp',
+        alt: '벙비 계산기 휴대폰 화면. 날짜 아래 새 벙 만들기 버튼과 금요일 팀 회식 벙 하나가 6명, 2차까지, 총 215,000원으로 보인다.',
+        caption: '그날 만든 벙 목록',
+        width: 480,
+        height: 800,
+      },
+      {
+        src: '/projects/bungbi-rounds.webp',
+        alt: '벙비 계산기 휴대폰 화면. 6명의 선입금 목록과 1차 영수증 130,000원, 1인당 21,600원, 벙주가 메울 돈 400원이 보인다.',
+        caption: '차수마다 1인당 금액과 벙주가 메울 돈',
+        width: 480,
+        height: 800,
+      },
+      {
+        src: '/projects/bungbi-settle.webp',
+        alt: '벙비 계산기 휴대폰 화면. 최종 정산에서 사람별로 받을 돈과 돌려줄 돈, 아래에 카톡에 붙여넣을 글 복사 버튼이 보인다.',
+        caption: '사람별로 받을 돈과 돌려줄 돈',
+        width: 480,
+        height: 800,
+      },
+    ],
     pointsLabel: '만든 방식 6가지',
     points: [
       {
@@ -267,6 +319,15 @@ const projects: Project[] = [
       { label: '복사해 쓰는 명령', value: '60개' },
     ],
     links: [{ label: 'Claude 스킬 도감 열어보기', href: 'https://claude-skill-atlas.vercel.app/' }],
+    shots: [
+      {
+        src: '/projects/skill-atlas-map.webp',
+        alt: 'Claude 스킬 도감 첫 화면. 짙은 남색 밤하늘에 카테고리별 별자리 8개가 이름과 스킬 수와 함께 그려져 있다.',
+        caption: '스킬을 별로, 카테고리를 별자리로 그린 지도',
+        width: 1088,
+        height: 680,
+      },
+    ],
     pointsLabel: '만든 방식 6가지',
     points: [
       {
@@ -309,6 +370,15 @@ const projects: Project[] = [
       {
         label: '개발 회고록',
         href: 'https://velog.io/@psj0810/ReCheck-Chrome-%ED%99%95%EC%9E%A5-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EA%B0%9C%EB%B0%9C-%ED%9A%8C%EA%B3%A0%EB%A1%9D',
+      },
+    ],
+    shots: [
+      {
+        src: '/projects/recheck-store.webp',
+        alt: 'ReCheck 웹스토어 소개 이미지. 왼쪽에 읽었다는 이해했다가 아니라는 문구와 기능 세 가지, 오른쪽에 확장 프로그램 창이 원문 근거 질문과 힌트를 보여 준다.',
+        caption: '웹스토어 소개 이미지: 글을 읽은 뒤 AI가 던지는 질문과 힌트',
+        width: 1088,
+        height: 680,
       },
     ],
     pointsLabel: '만든 방식 4가지',
@@ -465,10 +535,22 @@ const projects: Project[] = [
         </div>
         <div class="project-body">
           <p class="body">{{ project.description }}</p>
-          <ul v-if="project.shots" class="shots">
+          <ul
+            v-if="project.shots"
+            class="shots"
+            :class="{ 'shots-phone': project.shots[0].height > project.shots[0].width }"
+            :style="{ '--cols': Math.min(project.shots.length, 3) }"
+          >
             <li v-for="shot in project.shots" :key="shot.src">
               <figure>
-                <img :src="shot.src" :alt="shot.alt" width="944" height="628" loading="lazy" decoding="async" />
+                <img
+                  :src="shot.src"
+                  :alt="shot.alt"
+                  :width="shot.width"
+                  :height="shot.height"
+                  loading="lazy"
+                  decoding="async"
+                />
                 <figcaption>{{ shot.caption }}</figcaption>
               </figure>
             </li>
