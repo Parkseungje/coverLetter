@@ -180,13 +180,47 @@ a {
   border-color: var(--route);
 }
 
+/* 사진: 가장자리를 배경색으로 덮어 풀고, 색을 페이지 톤에 맞춘다 */
 .hero-photo {
+  position: relative;
   width: 9rem;
   height: 11rem;
-  object-fit: cover;
-  object-position: 50% 20%;
-  border-radius: 1rem;
   order: -1;
+  isolation: isolate;
+}
+
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 46% 42%;
+  filter: saturate(0.62) contrast(0.9) brightness(1.1);
+}
+
+/* 색: 위는 바다색, 아래는 경로색으로 은은하게 물들인다 */
+.hero-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(160deg, var(--sea) 0%, transparent 45%, var(--route) 100%);
+  mix-blend-mode: soft-light;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* 가장자리: 배경색으로 덮어 사진이 배경에 녹아들게 한다. 아래쪽은 더 길게 */
+.hero-photo::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  background:
+    linear-gradient(to bottom, transparent 58%, var(--sea) 99%),
+    color-mix(in srgb, var(--sea) 16%, transparent);
+  box-shadow: inset 0 0 1rem 0.5rem var(--sea);
+  pointer-events: none;
 }
 
 /* 경로: 좁은 화면에서는 세로 목록 */
@@ -261,8 +295,12 @@ a {
 
   .hero-photo {
     width: 100%;
-    height: 18rem;
+    height: 20rem;
     order: 0;
+  }
+
+  .hero-photo::before {
+    box-shadow: inset 0 0 1.75rem 1.25rem var(--sea);
   }
 
   .route {
