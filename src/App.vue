@@ -4,7 +4,8 @@ import { ArrowUpRight, Plus, X } from 'lucide-vue-next';
 
 type Point = { title?: string; body: string };
 
-type Shot = { src: string; alt: string; caption: string; width: number; height: number };
+/** wide: 본문 폭 전체를 쓰고, 나머지 캡처는 그 아래 줄에 놓인다 */
+type Shot = { src: string; alt: string; caption: string; width: number; height: number; wide?: boolean };
 
 type Project = {
   name: string;
@@ -106,6 +107,14 @@ const projects: Project[] = [
     links: [],
     note: '로컬 PC 전용 · 비공개 저장소',
     shots: [
+      {
+        src: '/projects/ai-office-board.webp',
+        alt: '현황판의 업무 칸반. 대기 7, 진행 중 7, 막힘 2, 검토 4, 완료 8건의 업무 카드가 칸마다 쌓여 있고, 카드마다 담당 에이전트와 시각이 적혀 있다.',
+        caption: '현황판 업무 칸반: 에이전트들이 맡은 일이 칸마다 쌓입니다 (예시 데이터)',
+        width: 1200,
+        height: 1182,
+        wide: true,
+      },
       {
         src: '/projects/ai-office-room.webp',
         alt: '경영 방 그림. CEO 로봇이 책상에서 노트북으로 일하고 있고, 머리 위 이름표에 막힌 업무 번호가 표시되어 있다.',
@@ -556,9 +565,9 @@ function closeShot() {
             v-if="project.shots"
             class="shots"
             :class="{ 'shots-phone': project.shots[0].height > project.shots[0].width }"
-            :style="{ '--cols': Math.min(project.shots.length, 3) }"
+            :style="{ '--cols': Math.max(1, Math.min(project.shots.filter((s) => !s.wide).length, 3)) }"
           >
-            <li v-for="shot in project.shots" :key="shot.src">
+            <li v-for="shot in project.shots" :key="shot.src" :class="{ 'shot-wide': shot.wide }">
               <figure>
                 <button type="button" class="shot-open" :aria-label="`${shot.caption} 크게 보기`" @click="openShot(shot)">
                   <img
