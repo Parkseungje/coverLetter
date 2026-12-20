@@ -9,10 +9,13 @@ import {
   Code2,
   Database,
   ExternalLink,
+  EyeOff,
   FlaskConical,
   Globe2,
   Github,
   History,
+  Languages,
+  MousePointerClick,
   Network,
   Palette,
   PiggyBank,
@@ -39,6 +42,7 @@ const profileItems = [
   {
     label: '프로젝트',
     value: [
+      '· Pick2Code Chrome Extension 출시',
       '· 방문요양센터 홈페이지 운영 / 배포',
       '· 벙비 계산기 개발 / 운영',
       '· Claude 스킬 도감 제작 / 배포',
@@ -158,6 +162,39 @@ const visitingCarePoints: IconCard[] = [
     icon: Globe2,
     title: '실제 운영 서비스 배포',
     body: '어머니가 실제 운영하는 방문요양센터 홈페이지를 개발해 가비아 호스팅 도메인과 운영 서버에 연결하고 shcare.co.kr에서 서비스 중입니다.',
+  },
+];
+
+const pick2codePoints: IconCard[] = [
+  {
+    icon: MousePointerClick,
+    title: '운영 빌드에서도 동작',
+    body: '소스맵이나 개발 모드 정보에 기대지 않습니다. 화면에 보이는 글자, class, 속성, 상위 요소를 단서로 넘기고 파일 찾기는 레포를 검색하는 AI에게 맡겨, 이미 배포된 화면에서 바로 쓸 수 있습니다.',
+  },
+  {
+    icon: Network,
+    title: '레포 경로와 페이지 주소를 함께',
+    body: '설정에 적어 둔 로컬 레포 경로와 지금 보고 있는 페이지 주소가 복사본에 들어갑니다. 비슷한 버튼이 여러 화면에 있어도 AI가 어느 레포의 어느 화면인지 알고 찾습니다.',
+  },
+  {
+    icon: ShieldCheck,
+    title: '권한은 누른 탭 하나만',
+    body: 'activeTab 권한만 써서 단축키나 아이콘을 누른 탭에서만 동작합니다. 설치할 때 "모든 웹사이트의 데이터 읽기" 경고가 뜨지 않고, 서버가 없어 고른 내용은 클립보드에만 들어갑니다.',
+  },
+  {
+    icon: EyeOff,
+    title: '개인정보는 복사 전에 가림',
+    body: '전화번호, 이메일, 카드번호, 입력칸에 적힌 값을 자동으로 가리고, 복사될 글을 미리보기로 먼저 보여 줍니다. 선택 중의 클릭은 페이지에 닿지 않아 결제 버튼을 골라도 눌리지 않습니다.',
+  },
+  {
+    icon: FlaskConical,
+    title: '실측과 자동 테스트',
+    body: '직접 만든 작은 서비스 4개에서 무작위로 뽑은 요소 33개를 복사해 Claude Code가 맞는 파일과 줄을 찾는지 쟀고, 33개를 모두 찾았습니다. 한 번 잰 결과이며 큰 레포는 아직 재지 않았습니다. 실제 크롬에서 돌리는 자동 테스트 127개로 동작을 확인합니다.',
+  },
+  {
+    icon: Languages,
+    title: '11개 언어, 빌드 없는 순수 JS',
+    body: '영어권 사용자를 먼저 보고 만들어 기본 언어는 영어이고 한국어를 포함해 11개 언어를 지원합니다. 번들러 없이 순수 JavaScript와 Shadow DOM으로 만들어 스토어 심사에서 코드가 그대로 읽힙니다.',
   },
 ];
 
@@ -452,6 +489,84 @@ const skillAtlasPoints: IconCard[] = [
         </div>
 
         <article class="mt-6 overflow-hidden rounded-lg border border-cyan-300/25 bg-white text-slate-950 shadow-xl shadow-cyan-950/20">
+          <div class="grid gap-0 lg:grid-cols-[0.9fr_1.1fr]">
+            <div class="bg-gradient-to-br from-cyan-50 via-white to-emerald-50 p-6 md:p-7">
+              <div class="flex items-center gap-3">
+                <span class="flex h-11 w-11 items-center justify-center rounded-lg bg-cyan-700 text-white">
+                  <MousePointerClick class="h-5 w-5" />
+                </span>
+                <div>
+                  <p class="text-sm font-bold text-cyan-700">크롬 웹스토어 출시</p>
+                  <h3 class="text-2xl font-bold text-slate-950">Pick2Code</h3>
+                </div>
+              </div>
+              <p class="mt-5 text-sm leading-7 text-slate-700">
+                이미 운영 중인 웹 서비스를 유지보수할 때 쓰는 크롬 익스텐션입니다. AI에게 "두 번째
+                카드 오른쪽 버튼"처럼 말로 설명하면 엉뚱한 곳이 고쳐지는 일이 잦아서 만들었습니다.
+                운영 화면에서 고칠 곳을 클릭하면 페이지 주소, 보이는 글자, 상위 요소, HTML이 번호와
+                함께 복사되고, AI 코딩 도구에 붙여넣으면 AI가 그 단서로 로컬 레포에서 코드를
+                찾습니다. 기획, 개발, 실측, 스토어 심사, 홍보 영상까지 Claude Code와 협업해
+                진행했습니다.
+              </p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-cyan-800 ring-1 ring-cyan-100">Chrome Extension MV3</span>
+                <span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-cyan-800 ring-1 ring-cyan-100">JavaScript</span>
+                <span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-cyan-800 ring-1 ring-cyan-100">Shadow DOM</span>
+                <span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-cyan-800 ring-1 ring-cyan-100">Puppeteer</span>
+                <span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-cyan-800 ring-1 ring-cyan-100">Claude Code</span>
+              </div>
+              <div class="mt-5 grid grid-cols-3 gap-2">
+                <div class="rounded-lg border border-cyan-100 bg-white/70 p-3">
+                  <p class="text-xs font-semibold text-slate-500">언어</p>
+                  <p class="mt-1 text-sm font-bold text-slate-900">11개</p>
+                </div>
+                <div class="rounded-lg border border-cyan-100 bg-white/70 p-3">
+                  <p class="text-xs font-semibold text-slate-500">권한</p>
+                  <p class="mt-1 text-sm font-bold text-slate-900">4개</p>
+                </div>
+                <div class="rounded-lg border border-cyan-100 bg-white/70 p-3">
+                  <p class="text-xs font-semibold text-slate-500">실측</p>
+                  <p class="mt-1 text-sm font-bold text-slate-900">33/33</p>
+                </div>
+              </div>
+
+              <div class="mt-6 flex flex-wrap gap-2">
+                <a
+                  href="https://chromewebstore.google.com/detail/pick2code/cedihekbpdghinhghbcfianehbhalbed?hl=ko&utm_source=portfolio"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="inline-flex h-10 items-center gap-2 rounded-lg bg-slate-950 px-4 text-sm font-semibold text-white transition hover:bg-slate-800"
+                >
+                  Chrome Web Store
+                  <ExternalLink class="h-4 w-4" />
+                </a>
+                <a
+                  href="https://github.com/Parkseungje/element-picker"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-950 transition hover:bg-slate-100"
+                >
+                  GitHub
+                  <ExternalLink class="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+
+            <div class="grid gap-3 bg-slate-900 p-5 md:grid-cols-2 md:p-6">
+              <div
+                v-for="point in pick2codePoints"
+                :key="point.title"
+                class="rounded-lg border border-white/10 bg-white/[0.06] p-4"
+              >
+                <component :is="point.icon" class="h-5 w-5 text-cyan-300" />
+                <h4 class="mt-3 text-sm font-bold text-white">{{ point.title }}</h4>
+                <p class="mt-2 text-sm leading-6 text-white/70">{{ point.body }}</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="mt-5 overflow-hidden rounded-lg border border-cyan-300/25 bg-white text-slate-950 shadow-xl shadow-cyan-950/20">
           <div class="grid gap-0 lg:grid-cols-[0.9fr_1.1fr]">
             <div class="bg-gradient-to-br from-cyan-50 via-white to-emerald-50 p-6 md:p-7">
               <div class="flex items-center gap-3">
